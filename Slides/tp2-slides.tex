@@ -1,0 +1,122 @@
+\documentclass[aspectratio=43,11pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{helvet}
+\usepackage{graphicx}
+\graphicspath{{figures/}{TP/SETI-B2/Slides/figures/}}
+
+\usetheme{Madrid}
+\definecolor{Bordeaux}{HTML}{711B46}
+\definecolor{Rose}{HTML}{AC7D94}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=Bordeaux}
+\setbeamercolor{palette primary}{fg=white,bg=Bordeaux}
+\setbeamercolor{palette secondary}{fg=white,bg=Rose}
+\setbeamercolor{palette tertiary}{fg=white,bg=Bordeaux}
+\setbeamercolor{title}{fg=white,bg=Bordeaux}
+\setbeamercolor{frametitle}{fg=white,bg=Bordeaux}
+\setbeamercolor{framesubtitle}{fg=white}
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamersize{text margin left=5mm,text margin right=5mm}
+\setbeamertemplate{navigation symbols}{}
+
+\newcommand{\identifiant}[1]{\texttt{#1}}
+\newcommand{\intertitre}[1]{%
+  {\color{Bordeaux}\bfseries #1}\par\smallskip
+}
+
+\title[TP 2 \enspace / \enspace EMA-SAD]{Déploiement d'un panneau solaire}
+\subtitle{Modélisation de l'actionneur EMA-SAD en SysML v2}
+\author[Groupe B2]{Groupe B2}
+\institute[]{TP 2}
+\date{}
+
+\begin{document}
+
+\begin{frame}[t]
+  \vspace{3mm}
+  \begin{beamercolorbox}[rounded=true,shadow=true,center,sep=2.6mm]{title}
+    \large\inserttitle\par
+    \small\insertsubtitle
+  \end{beamercolorbox}
+  \vspace{3mm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.52\textwidth}
+      \small
+      \intertitre{Contexte du TP}
+      Après la séparation du satellite, l'actionneur électromécanique
+      déploie le panneau solaire. Dans notre modèle, le moteur et le
+      réducteur l'entraînent de \mbox{0{\normalsize\(^{\circ}\)} à 90{\normalsize\(^{\circ}\)}}.
+      Le verrou le maintient en position.
+
+      \medskip
+      \intertitre{Échanges avec le satellite}
+      L'ordinateur de bord envoie l'ordre via CAN. Le système renvoie
+      la position, le courant moteur et l'état.
+    \end{column}
+    \begin{column}{.43\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=33mm,keepaspectratio]{proba3-banc-sener.png}\par
+      \vspace{1mm}
+      \includegraphics[width=\linewidth]{proba3-mecanisme-sener.png}\par
+      \vspace{1mm}
+      {\scriptsize Mécanisme de déploiement de Proba-3\par
+        \href{https://www.group.sener/wp-content/uploads/2024/04/mechanisms-for-space-applications-sener.pdf\#page=19}{Photos Sener, p.~19}\par}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Q1. Organisation du modèle SysML v2}
+  \framesubtitle{Arborescence des paquets}
+  \setlength{\unitlength}{1mm}
+  \begin{picture}(116,56)
+    \put(0,28){\makebox(27,0){\colorbox{Bordeaux}{\color{white}\identifiant{EMA\_SD}}}}
+    \color{Bordeaux}
+    \put(20,28){\line(1,0){16}}
+    \put(36,9){\line(0,1){38}}
+    \put(36,47){\line(1,0){9}}
+    \put(36,28){\line(1,0){9}}
+    \put(36,9){\line(1,0){9}}
+    \color{black}
+    \put(49,47){\makebox(0,0)[l]{\begin{minipage}{66mm}
+      \intertitre{\identifiant{Structure}}
+      \small Composants, ports et connexions.
+    \end{minipage}}}
+    \put(49,28){\makebox(0,0)[l]{\begin{minipage}{66mm}
+      \intertitre{\identifiant{Behaviour}}
+      \small Logique de fonctionnement.
+    \end{minipage}}}
+    \put(49,9){\makebox(0,0)[l]{\begin{minipage}{66mm}
+      \intertitre{\identifiant{Requirements}}
+      \small Formalisation des exigences.
+    \end{minipage}}}
+  \end{picture}
+\end{frame}
+
+\begin{frame}{Q2. Schéma de structure de l'actionneur}
+  \framesubtitle{Composition de \identifiant{EMA\_SAD} dans SysON}
+  \centering
+  \includegraphics[width=\textwidth,height=61mm,keepaspectratio]{GeneralViewStructure.png}
+
+  \medskip
+  Résolution de l'encodeur et température minimale dans le modèle
+  textuel \mbox{(0,1\(^{\circ}\) et -30 \(^{\circ}\)C)}.
+\end{frame}
+
+\begin{frame}{Q3. Visualisation du modèle dans SysON}
+  \framesubtitle{Vue d'interconnexion de la structure interne}
+  Après import du fichier \identifiant{.sysml}, la vue d'interconnexion
+  montre les liaisons entre les ports des composants.
+
+  \medskip
+  \centering
+  \includegraphics[width=\textwidth,height=60mm,keepaspectratio]{InterconnectionViewStructure.png}
+\end{frame}
+
+\begin{frame}[t]{Q4. Formalisation d'une exigence}
+  \framesubtitle{Bonus sur l'une des exigences REQ-401 à REQ-403}
+  % Ajouter ici la réponse du groupe lorsque l'exigence aura été formalisée.
+\end{frame}
+
+\end{document}
