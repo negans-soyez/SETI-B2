@@ -1,5 +1,4 @@
 package EMA_SD {
-    
 
     package Structure {
         private import ScalarValues::*;
@@ -168,6 +167,52 @@ package EMA_SD {
     }
 
     package Requirements {
+        private import ScalarValues::*;
+        private import Structure::*;
+        private import ISQ::*;
+        private import SI::*;
+
+        requirement def DeploymentAngleRequirement {
+            doc /*The EMA shall be capable of rotating the solar array from 0 degree (stowed) to 90 degree (deployed position). */
+        
+            attribute minAngle: Real;
+            attribute maxAngle: Real;
+
+            require constraint angle { minAngle == 0.0 and maxAngle == 90}
+        }
+
+        requirement <'REQ-401'> DeploymentAngle : DeploymentAngleRequirement{
+            subject ema : EMA_SAD;
+            attribute :>> minAngle = ema.angleStowed;
+            attribute :>> maxAngle = ema.angleDeployed;
+        }
+
+        requirement def DeploymentTimeRequirement {
+            doc /*The complete deployment shall be executed in less than 60 seconds */
+        
+            attribute maxTime: Real;
+
+            require constraint time { maxTime <= 60}
+        }
+
+        requirement <'REQ-402'> DeploymentTime : DeploymentTimeRequirement{
+            subject ema : EMA_SAD;
+            attribute :>> maxTime = ema.maxDeployementTime;
+        }
+
+        requirement def PositionFeedbackRequirement {
+            doc /*The EMA shall provide angular position feedback with a resolution of at least 0.1 degree*/
+        
+            attribute resolutionPosition: Real;
+
+            require constraint resolution { resolutionPosition <= 0.1}
+        }
+
+        requirement <'REQ-403'> PositionFeedback : PositionFeedbackRequirement{
+            subject positionSensor : Encoder;
+            attribute :>> resolutionPosition = positionSensor.resolution;
+        }
+
 
     }
 }
