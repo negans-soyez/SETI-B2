@@ -9,6 +9,7 @@
 \usetheme{Madrid}
 \definecolor{Bordeaux}{HTML}{711B46}
 \definecolor{Rose}{HTML}{AC7D94}
+\definecolor{GrisFonce}{HTML}{414149}
 \setbeamercolor{normal text}{fg=black,bg=white}
 \setbeamercolor{structure}{fg=Bordeaux}
 \setbeamercolor{palette primary}{fg=white,bg=Bordeaux}
@@ -25,10 +26,16 @@
 \newcommand{\intertitre}[1]{%
   {\color{Bordeaux}\bfseries #1}\par\smallskip
 }
+\newcommand{\legende}[1]{%
+  \par\vspace{1.5mm}%
+  \refstepcounter{figure}%
+  {\centering\scriptsize\color{GrisFonce}
+    \textbf{Figure~\thefigure}\enspace #1\par}%
+}
 
 \title[TP 2 \enspace / \enspace EMA-SAD]{Déploiement d'un panneau solaire}
 \subtitle{Modélisation de l'actionneur EMA-SAD en SysML v2}
-\author[Groupe B2]{Groupe B2}
+\author[L. DAIX et A. SOYEZ]{Lucie DAIX et Amandine SOYEZ}
 \institute[]{TP 2}
 \date{}
 
@@ -54,21 +61,25 @@
       \intertitre{Échanges avec le satellite}
       L'ordinateur de bord envoie l'ordre via CAN. Le système renvoie
       la position, le courant moteur et l'état.
+
+      \bigskip
+      {\color{GrisFonce}\scriptsize Présenté par\par}
+      \smallskip
+      {\color{GrisFonce}\bfseries\insertauthor\par}
     \end{column}
     \begin{column}{.43\textwidth}
       \centering
       \includegraphics[width=\linewidth,height=33mm,keepaspectratio]{proba3-banc-sener.png}\par
       \vspace{1mm}
       \includegraphics[width=\linewidth]{proba3-mecanisme-sener.png}\par
-      \vspace{1mm}
-      {\scriptsize Mécanisme de déploiement de Proba-3\par
-        \href{https://www.group.sener/wp-content/uploads/2024/04/mechanisms-for-space-applications-sener.pdf\#page=19}{Photos Sener, p.~19}\par}
+      \legende{Mécanisme de Proba-3}
+      {\scriptsize\color{GrisFonce}\href{https://www.group.sener/wp-content/uploads/2024/04/mechanisms-for-space-applications-sener.pdf\#page=19}{Photos Sener, p.~19}\par}
     \end{column}
   \end{columns}
 \end{frame}
 
 \begin{frame}{Q1. Organisation du modèle SysML v2}
-  \framesubtitle{Arborescence des paquets}
+  \framesubtitle{Organisation des paquets déclarés dans \identifiant{tp2.sysml}}
   \setlength{\unitlength}{1mm}
   \begin{picture}(116,56)
     \put(0,28){\makebox(27,0){\colorbox{Bordeaux}{\color{white}\identifiant{EMA\_SD}}}}
@@ -85,23 +96,23 @@
     \end{minipage}}}
     \put(49,28){\makebox(0,0)[l]{\begin{minipage}{66mm}
       \intertitre{\identifiant{Behaviour}}
-      \small Logique de fonctionnement.
+      \small Réservé au comportement.
     \end{minipage}}}
     \put(49,9){\makebox(0,0)[l]{\begin{minipage}{66mm}
       \intertitre{\identifiant{Requirements}}
-      \small Formalisation des exigences.
+      \small Réservé aux exigences.
     \end{minipage}}}
   \end{picture}
+  \legende{Les trois paquets du modèle EMA\_SD}
 \end{frame}
 
 \begin{frame}{Q2. Schéma de structure de l'actionneur}
   \framesubtitle{Composition de \identifiant{EMA\_SAD} dans SysON}
   \centering
   \includegraphics[width=\textwidth,height=61mm,keepaspectratio]{GeneralViewStructure.png}
-
-  \medskip
-  Résolution de l'encodeur et température minimale dans le modèle
-  textuel \mbox{(0,1\(^{\circ}\) et -30 \(^{\circ}\)C)}.
+  \legende{Composants et ports externes de l'actionneur dans SysON}
+  {\scriptsize\color{GrisFonce} Modèle textuel (résolution de 0,1{\normalsize\(^{\circ}\)}
+    et température minimale de -30 {\normalsize\(^{\circ}\)}C).\par}
 \end{frame}
 
 \begin{frame}{Q3. Visualisation du modèle dans SysON}
@@ -111,7 +122,8 @@
 
   \medskip
   \centering
-  \includegraphics[width=\textwidth,height=60mm,keepaspectratio]{InterconnectionViewStructure.png}
+  \includegraphics[width=\textwidth,height=55mm,keepaspectratio]{InterconnectionViewStructure.png}
+  \legende{Connexions entre les ports des composants dans SysON}
 \end{frame}
 
 \begin{frame}[t]{Q4. Formalisation d'une exigence}
