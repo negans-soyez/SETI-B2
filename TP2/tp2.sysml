@@ -18,7 +18,7 @@ package EMA_SD {
         item def FeedBackSignal;
         item def MechanicalTorqueSignal;
 
-        //******************** PORTS ***********************/
+        //******************** Interfaces ***********************/
         // Interfaces 
         port def CANInterface {
             in item cmd : DeploymentCommand;
@@ -48,26 +48,6 @@ package EMA_SD {
             out item mech : MechanicalTorqueSignal;
         }
 
-        //******************** INTERFACES ***********************/
-        interface def ControlLink {
-            end ctrlPort : Control;
-            end targetPort : ~Control;
-        }
-
-        interface def PowerLink {
-            end sourcePort : ~PowerInterface;
-            end loadPort : PowerInterface;
-        }
-
-        interface def FeedBackLink {
-            end sensorPort : FeedBack;
-            end ctrlPort : ~FeedBack;
-        }
-
-        interface def TorqueLink {
-            end outTorque : MechanicalTorque;
-            end inTorque : ~MechanicalTorque;
-        }
 
         //******************** COMPOSANTS ***********************/
         //composants
@@ -87,8 +67,8 @@ package EMA_SD {
         }
 
         part def HarmonicDrive {
-            port entree : ~MechanicalTorque;
-            port sortie : MechanicalTorque;
+            port torqueIn : ~MechanicalTorque;
+            port torqueOut : MechanicalTorque;
         }
 
         part def Encoder {
@@ -104,13 +84,9 @@ package EMA_SD {
         }
 
         part def PowerControl {
-            port entree : PowerInterface;
-            port sortie : ~PowerInterface;
+            port powerIn : PowerInterface;
+            port powerOut : ~PowerInterface;
             port powerCtrl : ~Control;
-        }
-
-        part def SolarPanel {
-            port entree : ~MechanicalTorque;
         }
 
         //******************** STRUCTURE DU SYSTEME ***********************/
@@ -123,65 +99,67 @@ package EMA_SD {
             attribute operatingTempMax : Real = 85;
             attribute minNumberDeployement : Integer = 10;
 
-            part motor: BLDCMotor;
+            /*part motor: BLDCMotor;
             part gearbox: HarmonicDrive;
             part positionSensor: Encoder;
             part lock: MechanicalLock;
             part controlUnit: EMAController;
-            part powerSwitch: PowerControl;
-            part solar: SolarPanel;
+            part powerSwitch: PowerControl;*/
+
+            part motor : BLDCMotor {
+                port power :>> power;
+                port motorCtrl :>> motorCtrl;
+                port torque :>> torque;
+            }
+
+            part gearbox : HarmonicDrive {
+                port torqueIn :>> torqueIn;
+                port torqueOut :>> torqueOut;
+            }
+
+            part positionSensor : Encoder {
+                port torque :>> torque;
+                port position :>> position;
+            }
+
+            part lock : MechanicalLock {
+                port lockCtrl :>> lockCtrl;
+                port torque :>> torque;
+            }
+
+            part controlUnit : EMAController {
+                port can :>> can;
+                port telemetry :>> telemetry;
+                port position :>> position;
+                port motorCtrl :>> motorCtrl;
+                port lockCtrl :>> lockCtrl;
+                port powerCtrl :>> powerCtrl;
+            }
+
+            part powerSwitch : PowerControl {
+                port powerIn :>> powerIn;
+                port powerOut :>> powerOut;
+                port powerCtrl :>> powerCtrl;
+            }
 
             port canPort: CANInterface;
             port powerPort: PowerInterface;
             port telemetryPort: StatusTelemetry;
             port solarPanel : MechanicalTorque;
 
-            /*connect controlUnit.motorCtrl to  motor.motorCtrl;
+            connect controlUnit.motorCtrl to  motor.motorCtrl;
             connect controlUnit.lockCtrl to lock.lockCtrl;
             connect controlUnit.powerCtrl to powerSwitch.powerCtrl;
-            connect powerSwitch.sortie to motor.power;
+            connect powerSwitch.powerOut to motor.power;
             connect positionSensor.position to controlUnit.position;
-            connect motor.torque to gearbox.entree;
-            connect gearbox.sortie to lock.torque;
-            connect gearbox.sortie to positionSensor.torque;*/
-
-            // Connexions internes via interface def
-            interface : ControlLink connect
-                ctrlPort ::> controlUnit.motorCtrl to
-                targetPort ::> motor.motorCtrl;
-
-            interface : ControlLink connect
-                ctrlPort ::> controlUnit.lockCtrl to
-                targetPort ::> lock.lockCtrl;
-
-            interface : ControlLink connect
-                ctrlPort ::> controlUnit.powerCtrl to
-                targetPort ::> powerSwitch.powerCtrl;
-
-            interface : PowerLink connect
-                sourcePort ::> powerSwitch.sortie to
-                loadPort ::> motor.power;
-
-            interface : FeedBackLink connect
-                sensorPort ::> positionSensor.position to
-                ctrlPort ::> controlUnit.position;
-
-            interface : TorqueLink connect
-                outTorque ::> motor.torque to
-                inTorque ::> gearbox.entree;
-
-            interface : TorqueLink connect
-                outTorque ::> gearbox.sortie to
-                inTorque ::> lock.torque;
-
-            interface : TorqueLink connect
-                outTorque ::> gearbox.sortie to
-                inTorque ::> positionSensor.torque;
+            connect motor.torque to gearbox.torqueIn;
+            connect gearbox.torqueOut to lock.torque;
+            connect gearbox.torqueOut to positionSensor.torque;
 
             bind canPort = controlUnit.can;
-            bind powerPort = powerSwitch.entree;
+            bind powerPort = powerSwitch.powerIn;
             bind telemetryPort = controlUnit.telemetry;
-            bind solarPanel = gearbox.sortie;
+            bind solarPanel = gearbox.torqueOut;
         }
     }
 
